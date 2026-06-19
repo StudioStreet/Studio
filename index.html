@@ -1,0 +1,127 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Street Studio - Reservas</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/calendario.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'street-dark': '#0f0f1c',
+            'street-blue': '#0088FF',
+            'street-red': '#FF0044',
+            'street-fuchsia': '#E000B4',
+            zinc: {
+              950: '#000000',
+              900: '#1a1a1a',
+              800: '#2a2a2a',
+              700: '#4a4a4a',
+              300: '#d4d4d8',
+              400: '#a1a1aa',
+              500: '#71717a'
+            }
+          },
+          fontFamily: {
+            sans: ['Oswald', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-street-dark text-zinc-300 min-h-screen flex flex-col">
+
+  <nav class="bg-street-dark border-b border-zinc-900 sticky top-0 z-50 shadow-lg shadow-street-blue/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <div class="flex-shrink-0 cursor-pointer flex items-center gap-2" onclick="navigateTo('home')">
+          <img src="logo/ss.png" alt="Street Studio Logo" class="h-20 w-auto glow-effect" onerror="this.style.display='none'">
+          <span class="marker-graffiti text-xl md:hidden">Street Studio</span>
+        </div>
+
+        <div class="hidden md:block">
+          <div class="ml-10 flex items-baseline space-x-8">
+            <button onclick="navigateTo('home')" class="marker-graffiti hover:text-street-fuchsia transition-colors">INICIO</button>
+            <button onclick="navigateTo('store')" class="marker-graffiti hover:text-street-fuchsia transition-colors">SERVICIOS</button>
+            <button onclick="navigateTo('about')" class="marker-graffiti hover:text-street-fuchsia transition-colors">NOSOTROS</button>
+            <button onclick="navigateTo('contact')" class="marker-graffiti hover:text-street-fuchsia transition-colors">CONTACTO</button>
+            <button onclick="navigateTo('booking')" class="marker-graffiti text-street-blue hover:text-street-fuchsia transition-colors">RESERVAR</button>
+            <button onclick="navigateTo('admin')" class="marker-graffiti text-street-fuchsia hover:text-street-blue transition-colors">ADMIN</button>
+          </div>
+        </div>
+
+        <a href="https://wa.me/525648045296?text=Hola%2C%20quiero%20hacer%20una%20reserva" target="_blank" class="hidden sm:inline-block btn-whatsapp">
+          <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+
+        <button onclick="toggleMobileMenu()" class="md:hidden text-white text-2xl">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 border-b border-zinc-800">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <button onclick="navigateTo('home'); toggleMobileMenu()" class="block px-3 py-2 w-full text-left font-bold uppercase">INICIO</button>
+        <button onclick="navigateTo('store'); toggleMobileMenu()" class="block px-3 py-2 w-full text-left font-bold uppercase">SERVICIOS</button>
+        <button onclick="navigateTo('about'); toggleMobileMenu()" class="block px-3 py-2 w-full text-left font-bold uppercase">NOSOTROS</button>
+        <button onclick="navigateTo('contact'); toggleMobileMenu()" class="block px-3 py-2 w-full text-left font-bold uppercase">CONTACTO</button>
+        <button onclick="navigateTo('booking'); toggleMobileMenu()" class="block px-3 py-2 w-full text-left font-bold uppercase text-street-blue">RESERVAR</button>
+        <button onclick="navigateTo('admin'); toggleMobileMenu()" class="block px-3 py-2 w-full text-left font-bold uppercase text-street-fuchsia">ADMIN</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="app" class="flex-grow"></main>
+
+  <footer class="bg-street-dark border-t border-zinc-900 py-12 mt-auto shadow-inner shadow-street-fuchsia/10">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-8">
+
+      <div class="flex items-center gap-2">
+        <img src="logo/ss.png" alt="Street Studio Logo" class="h-8 w-auto" onerror="this.style.display='none'">
+        <span class="marker-graffiti text-lg">Street Studio</span>
+      </div>
+
+      <div class="text-zinc-500 text-xs uppercase tracking-widest text-center md:text-left">
+        © 2026 STREET STUDIO. Todos los derechos reservados.<br />
+        Donde la calle es el lienzo.
+      </div>
+
+      <div class="flex gap-6 text-street-blue text-2xl">
+        <a href="https://www.facebook.com/profile.php?id=61582050567570" target="_blank" class="hover:text-street-fuchsia">
+          <i class="fa-brands fa-facebook"></i>
+        </a>
+        <a href="https://www.tiktok.com/@street_studi0" target="_blank" class="hover:text-street-fuchsia">
+          <i class="fa-brands fa-tiktok"></i>
+        </a>
+        <a href="https://wa.me/525648045296" target="_blank" class="hover:text-street-fuchsia">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <div id="modal" class="hidden fixed inset-0 z-[999] bg-black/80 items-center justify-center p-4"></div>
+
+  <script type="module" src="js/firebase.js"></script>
+  <script type="module" src="js/calendario.js"></script>
+  <script type="module" src="js/reservas.js"></script>
+  <script type="module" src="js/admin.js"></script>
+  <script type="module" src="js/app.js"></script>
+
+</body>
+</html>
